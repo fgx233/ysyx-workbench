@@ -6,8 +6,8 @@ class top extends Module {
   val pc            = Module(new Pc)
   val regs          = Module(new Regs)
   val csrs          = Module(new Csrs)
-  val ramInstFetch  = Module(new Ram)
-  val ramLsu        = Module(new Ram)
+  val ram           = Module(new Ram)
+  val myArbiter     = Module(new MyArbiter)
   val ifu           = Module(new Ifu)
   val idu           = Module(new Idu)
   val exu           = Module(new Exu)
@@ -15,7 +15,7 @@ class top extends Module {
   val wbu           = Module(new Wbu)
 
   ifu.io.pc         := pc.io.pc
-  ifu.io.ifetch     <> ramInstFetch.io
+  ifu.io.ifetch     <> myArbiter.io.in0
   ifu.io.in         <> wbu.io.out
   ifu.io.out        <> idu.io.in
 
@@ -27,10 +27,11 @@ class top extends Module {
   exu.io.out        <> lsu.io.in
 
   lsu.io.out        <> wbu.io.in
-  lsu.io.ram        <> ramLsu.io
+  lsu.io.ram        <> myArbiter.io.in1
 
   wbu.io.pc         <> pc.io.in
   wbu.io.regs       <> regs.io.in
   wbu.io.csrs       <> csrs.io.in
-  
+
+  myArbiter.io.out  <> ram.io
 }
