@@ -104,7 +104,21 @@ include $(NPC_HOME)/scripts/config.mk
 # Include rules to build NPC
 include $(NPC_HOME)/scripts/native.mk
 
+syn:
+	mkdir -p result
+	make -C /home/fgx/work/yosys-sta O=$(abspath result) DESIGN=top \
+	RTL_FILES="$(abspath $(VSRCS))" \
+	CLK_FREQ_MHZ=50 \
+	CLK_PORT_NAME=clock \
+	syn
 
+sta:
+	mkdir -p result
+	make -C /home/fgx/work/yosys-sta O=$(abspath result) DESIGN=top \
+	RTL_FILES="$(abspath $(VSRCS))" \
+	CLK_FREQ_MHZ=50 \
+	CLK_PORT_NAME=clock \
+	sta
 
 test:
-	$(info $(VERILATOR_FLAGS))
+	$(info $(wildcard $(MODEL_DIR)/*.a))

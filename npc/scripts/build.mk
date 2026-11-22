@@ -45,4 +45,4 @@ $(BINARY):: $(ONE_OF_LIBS) $(OBJS) $(ARCHIVES)
 	@$(LD) -o $@ $(OBJS) $(LDFLAGS) $(ARCHIVES) $(LIBS)
 
 clean:
-	-rm -rf $(BUILD_DIR) $(VSRC_DIR)
+	-rm -rf $(BUILD_DIR) $(VSRC_DIR) result

@@ -19,7 +19,7 @@ $(FILELIST): $(RTLS)
 verilog: $(FILELIST)
 
 MODEL_DIR = $(BUILD_DIR)/obj_dir
-RTL_MODLE_ARCHIVES = $(shell find $(MODEL_DIR) -name "*.a")
+RTL_MODLE_ARCHIVES = $(wildcard $(MODEL_DIR)/*.a)
 ONE_OF_LIBS = build/obj_dir/libverilated.a
 $(ONE_OF_LIBS): $(FILELIST)
 	rm -rf $(MODEL_DIR)
