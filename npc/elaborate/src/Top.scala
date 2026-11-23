@@ -8,6 +8,9 @@ class top extends Module {
   val csrs          = Module(new Csrs)
   val ram           = Module(new Ram)
   val myArbiter     = Module(new MyArbiter)
+  val xbar          = Module(new Xbar)
+  val uart          = Module(new Uart)
+  val clint         = Module(new Clint)
   val ifu           = Module(new Ifu)
   val idu           = Module(new Idu)
   val exu           = Module(new Exu)
@@ -33,5 +36,9 @@ class top extends Module {
   wbu.io.regs       <> regs.io.in
   wbu.io.csrs       <> csrs.io.in
 
-  myArbiter.io.out  <> ram.io
+  myArbiter.io.out  <> xbar.io.in
+
+  xbar.io.ram       <> ram.io
+  xbar.io.uart      <> uart.io.in
+  xbar.io.clint     <> clint.io.in
 }

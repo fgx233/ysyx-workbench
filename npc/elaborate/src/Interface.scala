@@ -14,6 +14,21 @@ object RESP {
   val DECERR  = "b11".U(2.W)
 }
 
+case class Mmio(base: BigInt, size: BigInt) {
+  require(base >= 0 && size > 0)
+
+  val end: BigInt = base + size
+  
+  def contains(addr: UInt): Bool =
+    (addr >= base.U) && (addr < end.U)
+}
+
+object MmioMap {
+  val Uart = Mmio(BigInt("10000000", 16), 1)
+  val Clint = Mmio(BigInt("a0000048", 16), 8)
+  val Ram = Mmio(BigInt("80000000", 16), BigInt("8000000", 16))
+}
+
 class axi4Lite extends Bundle {
   val AR         = new Bundle {
     val arAddr   = Output(UInt(32.W))

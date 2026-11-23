@@ -35,6 +35,7 @@ word_t paddr_read(paddr_t addr, int len) {
   if (addr - CONFIG_RTC_MMIO < 8) {
     static uint32_t rtc[2] = {0};
     int offset = addr - CONFIG_RTC_MMIO;
+    Assert(1, "no reach");
     Assert(offset == 0 || offset == 4, "时钟读偏移错误：offset=%d", offset);
     if (offset == 4) {
       uint64_t us = get_time();
@@ -57,7 +58,7 @@ void paddr_write(paddr_t addr, int len, word_t data) {
 
   if (addr == CONFIG_SERIAL_MMIO) {
     Assert(len == 1, "串口写长度错误，len=%d", len);
-    putc(uint8_t(data), stderr);
+    // putc(uint8_t(data), stderr);
     return;
   }
 
