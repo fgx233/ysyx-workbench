@@ -97,7 +97,7 @@ void init_monitor(int argc, char *argv[]) {
   init_log(log_file);
 
   // 初始化仿真环境
-  init_context(wave_file);
+  init_context(wave_file, argc, argv);
 
   // 初始化函数追踪
   IFDEF(CONFIG_FTRACE, init_ftrace(elf_file));

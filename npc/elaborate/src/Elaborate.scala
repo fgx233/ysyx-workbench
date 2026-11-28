@@ -12,7 +12,7 @@ object Elaborate {
         "locationInfoStyle=wrapInAtSquareBracket"
       ).reduce(_ + "," + _)
     )
-    circt.stage.ChiselStage.emitSystemVerilogFile(new top(), args, firtoolOptions)
+    circt.stage.ChiselStage.emitSystemVerilogFile(new ysyx_26060187(), args, firtoolOptions)
   }
   
 }

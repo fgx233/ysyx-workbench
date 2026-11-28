@@ -1,7 +1,7 @@
 #include "common.hpp"
 #include "paddr.hpp"
 #include "utils.hpp"
-#include "Vtop__Dpi.h"
+#include "VysyxSoCFull__Dpi.h"
 
 extern "C" void vaddr_ifetch(int inst_addr, int *inst) {
   *inst = paddr_read((vaddr_t)inst_addr & ~(0b11), 4);

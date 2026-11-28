@@ -3,13 +3,19 @@ import chisel3._
 import chisel3.util._
 
 class top extends Module {
+  import RESP._
+
+  val io = IO(new Bundle {
+    val master = new axi4
+    val slave  = Flipped(new axi4)
+    val interrupt = Input(Bool())
+  })
+
   val pc            = Module(new Pc)
   val regs          = Module(new Regs)
   val csrs          = Module(new Csrs)
-  val ram           = Module(new Ram)
   val myArbiter     = Module(new MyArbiter)
   val xbar          = Module(new Xbar)
-  val uart          = Module(new Uart)
   val clint         = Module(new Clint)
   val ifu           = Module(new Ifu)
   val idu           = Module(new Idu)
@@ -38,7 +44,18 @@ class top extends Module {
 
   myArbiter.io.out  <> xbar.io.in
 
-  xbar.io.ram       <> ram.io
-  xbar.io.uart      <> uart.io.in
+  xbar.io.soc       <> io.master
   xbar.io.clint     <> clint.io.in
+
+  io.slave.AR.arReady := false.B
+  io.slave.R.rData    := 0.U(32.W)
+  io.slave.R.rResp    := OKAY
+  io.slave.R.rValid   := false.B
+  io.slave.R.rLast    := false.B
+  io.slave.R.rId      := 0.U(4.W)
+  io.slave.AW.awReady := false.B
+  io.slave.W.wReady   := false.B
+  io.slave.B.bResp    := OKAY
+  io.slave.B.bValid   := false.B
+  io.slave.B.bId      := 0.U(4.W)
 }

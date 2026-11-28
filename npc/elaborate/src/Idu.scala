@@ -291,8 +291,8 @@ class Idu extends Module {
     )(clock, Mux(state === sWaitReady, isEbreak, false.B), io.pc)
   RawClockedVoidFunctionCall(
     "inv",
-    Some(Seq("pc"))
-    )(clock, Mux(state === sWaitReady, isInvalid, false.B), io.pc)
+    Some(Seq("pc", "inst"))
+    )(clock, Mux(state === sWaitReady, isInvalid, false.B), io.pc, io.in.bits.inst)
 
   when (io.in.valid && io.in.ready) {
     inst := io.in.bits.inst

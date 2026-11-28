@@ -16,9 +16,9 @@ object MyArbiter {
 class MyArbiter extends Module {
   import MyArbiter._
   val io = IO(new Bundle {
-    val in0 = Flipped(new axi4Lite)
-    val in1 = Flipped(new axi4Lite)
-    val out = new axi4Lite
+    val in0 = Flipped(new axi4)
+    val in1 = Flipped(new axi4)
+    val out = new axi4
   })
 
   for (port <- Seq(io.in0, io.in1)) {
@@ -26,11 +26,14 @@ class MyArbiter extends Module {
     port.R.rValid   := false.B
     port.R.rData    := 0.U
     port.R.rResp    := 0.U
+    port.R.rLast    := false.B
+    port.R.rId      := 0.U(4.W)
   
     port.AW.awReady := false.B
     port.W.wReady   := false.B
     port.B.bValid   := false.B
     port.B.bResp    := 0.U
+    port.B.bId      := 0.U(4.W)
   } 
 
   val stateR = RegInit(StateR.sAttach0)

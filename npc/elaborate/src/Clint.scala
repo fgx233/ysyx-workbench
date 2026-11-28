@@ -14,7 +14,7 @@ class Clint extends Module {
   import RESP._
 
   val io = IO(new Bundle {
-    val in = Flipped(new axi4Lite)
+    val in = Flipped(new axi4)
   })
 
   val state = RegInit(sIdle)
@@ -28,10 +28,13 @@ class Clint extends Module {
   io.in.R.rData := 0.U(32.W)
   io.in.R.rResp := DECERR
   io.in.R.rValid := false.B
+  io.in.R.rLast := false.B
+  io.in.R.rId   := 0.U(4.W)
   io.in.AW.awReady := false.B
   io.in.W.wReady := false.B
   io.in.B.bResp := DECERR
   io.in.B.bValid := false.B
+  io.in.B.bId   := 0.U(4.W)
 
   when (io.in.AR.arValid && io.in.AR.arReady) {
     addr := io.in.AR.arAddr
@@ -41,6 +44,7 @@ class Clint extends Module {
     io.in.AR.arReady := true.B
   }.elsewhen (state === sReply) {
     io.in.R.rValid := true.B
+    io.in.R.rLast := true.B
     when (addr === MmioMap.Clint.base.U(32.W)) {
       io.in.R.rData := mtime(31,0)
     }.elsewhen (addr === (MmioMap.Clint.base.U(32.W) + 4.U(32.W))) {

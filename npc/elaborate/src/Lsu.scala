@@ -4,6 +4,7 @@ import chisel3.util._
 import chisel3.experimental.dataview.DataViewable
 
 
+
 /* 
 功能：将Exu传入的信息进一步处理，若有读写任务，则进行读写任务，若无读写任务，直接传递信息到Wbu。
 状态：
@@ -28,11 +29,12 @@ class Lsu extends Module {
   import LsuByteLen._
   import LsuSign._
   import RESP._
+  import BURST._
 
   val io = IO(new Bundle {
     val in = Flipped(Decoupled(new ExuToLsuPort))
     val out= Decoupled(new LsuToWbuPort)
-    val ram= new axi4Lite 
+    val ram= new axi4
   })
 
   val state = RegInit(sLsuReady)
@@ -68,6 +70,10 @@ class Lsu extends Module {
   // AR
   io.ram.AR.arAddr := memAddr(31,2) ## "b00".U(2.W)
   io.ram.AR.arValid := state === sReadAddrValid
+  io.ram.AR.arId := 0.U(4.W)
+  io.ram.AR.arLen := 0.U(8.W)
+  io.ram.AR.arSize := 2.U(3.W)
+  io.ram.AR.arBurst := INCR
   // R
   when (io.ram.R.rValid && io.ram.R.rReady) {
     rData := io.ram.R.rData
@@ -77,6 +83,10 @@ class Lsu extends Module {
   // AW
   io.ram.AW.awAddr := memAddr(31,2) ## "b00".U(2.W)
   io.ram.AW.awValid := state === sWriteAddrAndDataValid || state === sWaitAddrReady
+  io.ram.AW.awId := 0.U(4.W)
+  io.ram.AW.awLen := 0.U(8.W)
+  io.ram.AW.awSize := 2.U(3.W)
+  io.ram.AW.awBurst := INCR
   // W
   when (memLen === four) {
     io.ram.W.wData := memWrData
@@ -98,6 +108,7 @@ class Lsu extends Module {
     ))
   }
   io.ram.W.wValid := state === sWriteAddrAndDataValid || state === sWaitDataReady
+  io.ram.W.wLast := true.B
   // B
   when (io.ram.B.bValid && io.ram.B.bReady) {
     bResp := io.ram.B.bResp

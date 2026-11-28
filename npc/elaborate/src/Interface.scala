@@ -14,6 +14,13 @@ object RESP {
   val DECERR  = "b11".U(2.W)
 }
 
+object BURST {
+  val FIXED   = 0.U(2.W)
+  val INCR    = 1.U(2.W)
+  val WRAP    = 2.U(2.W)
+  val RESV    = 3.U(2.W)
+}
+
 case class Mmio(base: BigInt, size: BigInt) {
   require(base >= 0 && size > 0)
 
@@ -27,6 +34,53 @@ object MmioMap {
   val Uart = Mmio(BigInt("10000000", 16), 1)
   val Clint = Mmio(BigInt("a0000048", 16), 8)
   val Ram = Mmio(BigInt("80000000", 16), BigInt("8000000", 16))
+}
+
+class axi4 extends Bundle {
+  val AR         = new Bundle {
+    val arAddr   = Output(UInt(32.W))
+    val arValid  = Output(Bool())
+    val arReady  = Input(Bool())
+
+    val arId     = Output(UInt(4.W))
+    val arLen    = Output(UInt(8.W))
+    val arSize   = Output(UInt(3.W))
+    val arBurst  = Output(UInt(2.W))
+  }
+  val R          = new Bundle {
+    val rData    = Input(UInt(32.W))
+    val rResp    = Input(UInt(2.W))
+    val rValid   = Input(Bool())
+    val rReady   = Output(Bool())
+
+    val rLast    = Input(Bool())
+    val rId      = Input(UInt(4.W))
+  }
+  val AW         = new Bundle {
+    val awAddr   = Output(UInt(32.W))
+    val awValid  = Output(Bool())
+    val awReady  = Input(Bool())
+
+    val awId     = Output(UInt(4.W))
+    val awLen    = Output(UInt(8.W))
+    val awSize   = Output(UInt(3.W))
+    val awBurst  = Output(UInt(2.W))
+  }
+  val W          = new Bundle {
+    val wData    = Output(UInt(32.W))
+    val wStrb    = Output(UInt(4.W))
+    val wValid   = Output(Bool())
+    val wReady   = Input(Bool())
+
+    val wLast    = Output(Bool())
+  }
+  val B          = new Bundle {
+    val bResp    = Input(UInt(2.W))
+    val bValid   = Input(Bool())
+    val bReady   = Output(Bool())
+
+    val bId      = Input(UInt(4.W))
+  }
 }
 
 class axi4Lite extends Bundle {

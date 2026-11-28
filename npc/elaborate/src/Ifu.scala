@@ -21,10 +21,11 @@ object Ifu {
 class Ifu extends Module {
   import Ifu.State._
   import RESP._
+  import BURST._
 
   val io = IO(new Bundle {
     val pc            = Input(UInt(32.W))
-    val ifetch        = new axi4Lite
+    val ifetch        = new axi4
     val in            = Flipped(Decoupled(new WbuToIfuPort))
     val out           = Decoupled(new IfuToIduPort)
   })    
@@ -35,6 +36,12 @@ class Ifu extends Module {
 
   io.ifetch.AR.arValid := (state === sReqValid)
   io.ifetch.AR.arAddr  := io.pc
+  io.ifetch.AR.arId    := 0.U(4.W)
+  io.ifetch.AR.arLen   := 0.U(8.W)
+  io.ifetch.AR.arSize  := 2.U(3.W)
+  io.ifetch.AR.arBurst := INCR
+
+
 
   when (io.ifetch.R.rValid && io.ifetch.R.rReady) {
     rData := io.ifetch.R.rData
@@ -75,10 +82,15 @@ class Ifu extends Module {
 
   io.ifetch.AW.awAddr := 0.U(32.W)
   io.ifetch.AW.awValid := false.B
+  io.ifetch.AW.awId := 0.U(4.W)
+  io.ifetch.AW.awLen := 0.U(8.W)
+  io.ifetch.AW.awSize := 2.U(3.W)
+  io.ifetch.AW.awBurst := INCR
 
   io.ifetch.W.wData := 0.U(32.W)
   io.ifetch.W.wStrb := 0.U(4.W)
   io.ifetch.W.wValid := false.B
+  io.ifetch.W.wLast := false.B
   
   io.ifetch.B.bReady := false.B
 }

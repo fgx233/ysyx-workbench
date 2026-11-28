@@ -5,10 +5,10 @@ import elaborate.Xbar.StateR.sError1
 
 object Xbar {
   object StateR extends ChiselEnum {
-    val sNone, sError1, sError2, sAttachRam, sAttachUart, sAttachClint = Value
+    val sNone, sError1, sError2, sAttachSoc, sAttachClint = Value
   }
   object StateW extends ChiselEnum {
-    val sNone, sError1, sError2, sError3, sAttachRam, sAttachUart, sAttachClint = Value
+    val sNone, sError1, sError2, sError3, sAttachSoc, sAttachClint = Value
   }
 }
 
@@ -16,31 +16,43 @@ class Xbar extends Module {
   import Xbar._
   import MmioMap._
   import RESP._
+  import BURST._
 
   val io = IO(new Bundle {
-    val in = Flipped(new axi4Lite)
-    val ram = new axi4Lite
-    val uart = new axi4Lite
-    val clint = new axi4Lite
+    val in = Flipped(new axi4)
+    val soc = new axi4
+    val clint = new axi4
   })
   io.in.AR.arReady := false.B
   io.in.R.rData := 0.U(32.W)
   io.in.R.rResp := DECERR
   io.in.R.rValid := false.B
+  io.in.R.rId   := 0.U(4.W)
+  io.in.R.rLast := false.B
   io.in.AW.awReady := false.B
   io.in.W.wReady := false.B
   io.in.B.bResp := DECERR
   io.in.B.bValid := false.B
+  io.in.B.bId    := 0.U(4.W)
   
-  for (port <- Seq(io.ram, io.uart, io.clint)) {
+  for (port <- Seq(io.soc, io.clint)) {
     port.AR.arAddr := 0.U(32.W)
     port.AR.arValid := false.B
+    port.AR.arId    := 0.U(4.W)
+    port.AR.arLen   := 0.U(8.W)
+    port.AR.arSize  := 2.U(3.W)
+    port.AR.arBurst := INCR
     port.R.rReady := false.B
     port.AW.awAddr := 0.U(32.W)
     port.AW.awValid := false.B
+    port.AW.awId    := 0.U(4.W)
+    port.AW.awLen   := 0.U(8.W)
+    port.AW.awSize  := 2.U(3.W)
+    port.AW.awBurst := INCR
     port.W.wData := 0.U(32.W)
     port.W.wStrb := 0.U(4.W)
     port.W.wValid := false.B
+    port.W.wLast  := false.B
     port.B.bReady := false.B
   }
 
@@ -52,12 +64,9 @@ class Xbar extends Module {
   }.elsewhen (stateR === StateR.sError2) {
     io.in.R.rValid := true.B
     io.in.R.rResp := DECERR
-  }.elsewhen (stateR === StateR.sAttachRam) {
-    io.in.AR <> io.ram.AR
-    io.in.R <> io.ram.R
-  }.elsewhen (stateR === StateR.sAttachUart) {
-    io.in.AR <> io.uart.AR
-    io.in.R <> io.uart.R
+  }.elsewhen (stateR === StateR.sAttachSoc) {
+    io.in.AR <> io.soc.AR
+    io.in.R <> io.soc.R
   }.elsewhen (stateR === StateR.sAttachClint) {
     io.in.AR <> io.clint.AR
     io.in.R <> io.clint.R
@@ -67,9 +76,7 @@ class Xbar extends Module {
     is (StateR.sNone) {
       when (io.in.AR.arValid) {
         when (Ram.contains(io.in.AR.arAddr)) {
-          stateR := StateR.sAttachRam
-        }.elsewhen (Uart.contains(io.in.AR.arAddr)) {
-          stateR := StateR.sAttachRam
+          stateR := StateR.sAttachSoc
         }.elsewhen (Clint.contains(io.in.AR.arAddr)) {
           stateR := StateR.sAttachClint
         }.otherwise {
@@ -87,12 +94,7 @@ class Xbar extends Module {
         stateR := StateR.sNone
       }
     }
-    is (StateR.sAttachRam) {
-      when (io.in.R.rValid && io.in.R.rReady) {
-        stateR := StateR.sNone
-      }
-    }
-    is (StateR.sAttachUart) {
+    is (StateR.sAttachSoc) {
       when (io.in.R.rValid && io.in.R.rReady) {
         stateR := StateR.sNone
       }
@@ -113,14 +115,10 @@ class Xbar extends Module {
   }.elsewhen (stateW === StateW.sError3) {
     io.in.B.bValid := true.B
     io.in.B.bResp := DECERR
-  }.elsewhen (stateW === StateW.sAttachRam) {
-    io.in.AW <> io.ram.AW
-    io.in.W <> io.ram.W
-    io.in.B <> io.ram.B
-  }.elsewhen (stateW === StateW.sAttachUart) {
-    io.in.AW <> io.uart.AW
-    io.in.W <> io.uart.W
-    io.in.B <> io.uart.B
+  }.elsewhen (stateW === StateW.sAttachSoc) {
+    io.in.AW <> io.soc.AW
+    io.in.W <> io.soc.W
+    io.in.B <> io.soc.B
   }.elsewhen (stateW === StateW.sAttachClint) {
     io.in.AW <> io.clint.AW
     io.in.W <> io.clint.W
@@ -131,9 +129,7 @@ class Xbar extends Module {
     is (StateW.sNone) {
       when (io.in.AW.awValid) {
         when (Ram.contains(io.in.AW.awAddr)) {
-          stateW := StateW.sAttachRam
-        }.elsewhen (Uart.contains(io.in.AW.awAddr)) {
-          stateW := StateW.sAttachUart
+          stateW := StateW.sAttachSoc
         }.elsewhen (Clint.contains(io.in.AW.awAddr)) {
           stateW := StateW.sAttachClint
         }.otherwise {
@@ -156,12 +152,7 @@ class Xbar extends Module {
         stateW := StateW.sNone
       }
     }
-    is (StateW.sAttachRam) {
-      when (io.in.B.bValid && io.in.B.bReady) {
-        stateW := StateW.sNone
-      }
-    }
-    is (StateW.sAttachUart) {
+    is (StateW.sAttachSoc) {
       when (io.in.B.bValid && io.in.B.bReady) {
         stateW := StateW.sNone
       }

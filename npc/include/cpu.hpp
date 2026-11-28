@@ -31,7 +31,7 @@ void tick();
 
 void reset(int i);
 
-void init_context(const char *wave_file);
+void init_context(const char *wave_file, int argc, char *argv[]);
 
 void close_context();
 
@@ -49,7 +49,7 @@ extern unsigned char isa_logo[];
 
 // hostcall.c
 void set_npc_state(int state, paddr_t pc, int halt_ret);
-void invalid_inst(paddr_t thispc);
+void invalid_inst(paddr_t thispc, word_t inst);
 
 // regs.c
 void isa_reg_display();

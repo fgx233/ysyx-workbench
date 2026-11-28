@@ -1,6 +1,6 @@
-#include <Vtop.h>
+#include <VysyxSoCFull.h>
 #include <verilated_fst_c.h>
-#include "Vtop___024root.h"
+#include "VysyxSoCFull___024root.h"
 
 #include "common.hpp"
 #include "paddr.hpp"
@@ -20,7 +20,7 @@ VerilatedContext* contextp = nullptr;
 // 波形对象指针
 VerilatedFstC *tfp = nullptr;
 // 电路对象指针
-Vtop* top = nullptr;
+VysyxSoCFull* top = nullptr;
 
 // WBU提交标志
 static bool commit = false;
@@ -58,17 +58,17 @@ void reset(int i) {
   top->reset = 0;
 }
 
-void init_context(const char *wave_file) {
+void init_context(const char *wave_file, int argc, char *argv[]) {
   // 创建仿真上下文对象
   contextp = new VerilatedContext;
-  // // 接收仿真上下文参数
-  // contextp->commandArgs(argc, argv);
+  // 接收仿真上下文参数
+  contextp->commandArgs(argc, argv);
   // 打开波形开关
   contextp->traceEverOn(true);
   // 创建FST波形对象
   tfp = new VerilatedFstC;
   // 创建电路对象
-  top = new Vtop{contextp};
+  top = new VysyxSoCFull{contextp};
   // 设置波形追踪深度
   top->trace(tfp, 99);
   // 打开波形文件
@@ -194,28 +194,28 @@ void assert_fail_msg() {
 // 将npc中的寄存器数据提取出来
 void npc_sync() {
   auto *r = top->rootp;
-  npc.pc = r->top__DOT__pc__DOT__pcReg;
-  npc.mepc = r->top__DOT__csrs__DOT__mepc;
-  npc.mstatus = r->top__DOT__csrs__DOT__mstatus;
-  npc.mcause = r->top__DOT__csrs__DOT__mcause;
-  npc.mtvec = r->top__DOT__csrs__DOT__mtvec;
+  npc.pc = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__pc__DOT__pcReg;
+  npc.mepc = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__csrs__DOT__mepc;
+  npc.mstatus = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__csrs__DOT__mstatus;
+  npc.mcause = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__csrs__DOT__mcause;
+  npc.mtvec = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__csrs__DOT__mtvec;
 
-  npc.gpr[0] = r->top__DOT__regs__DOT__regs_0;
-  npc.gpr[1] = r->top__DOT__regs__DOT__regs_1;
-  npc.gpr[2] = r->top__DOT__regs__DOT__regs_2;
-  npc.gpr[3] = r->top__DOT__regs__DOT__regs_3;
-  npc.gpr[4] = r->top__DOT__regs__DOT__regs_4;
-  npc.gpr[5] = r->top__DOT__regs__DOT__regs_5;
-  npc.gpr[6] = r->top__DOT__regs__DOT__regs_6;
-  npc.gpr[7] = r->top__DOT__regs__DOT__regs_7;
-  npc.gpr[8] = r->top__DOT__regs__DOT__regs_8;
-  npc.gpr[9] = r->top__DOT__regs__DOT__regs_9;
-  npc.gpr[10] = r->top__DOT__regs__DOT__regs_10;
-  npc.gpr[11] = r->top__DOT__regs__DOT__regs_11;
-  npc.gpr[12] = r->top__DOT__regs__DOT__regs_12;
-  npc.gpr[13] = r->top__DOT__regs__DOT__regs_13;
-  npc.gpr[14] = r->top__DOT__regs__DOT__regs_14;
-  npc.gpr[15] = r->top__DOT__regs__DOT__regs_15;
+  npc.gpr[0] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_0;
+  npc.gpr[1] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_1;
+  npc.gpr[2] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_2;
+  npc.gpr[3] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_3;
+  npc.gpr[4] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_4;
+  npc.gpr[5] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_5;
+  npc.gpr[6] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_6;
+  npc.gpr[7] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_7;
+  npc.gpr[8] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_8;
+  npc.gpr[9] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_9;
+  npc.gpr[10] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_10;
+  npc.gpr[11] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_11;
+  npc.gpr[12] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_12;
+  npc.gpr[13] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_13;
+  npc.gpr[14] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_14;
+  npc.gpr[15] = r->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__cpu__DOT__regs__DOT__regs_15;
 }
 
 static void trace_and_difftest(Decode *_this) {
