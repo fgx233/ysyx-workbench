@@ -5,7 +5,6 @@
  *
  */
 #define CONFIG_AUDIO_CTL_MMIO 0xa0000200
-#define CONFIG_Assert 1
 #define CONFIG_ENGINE "verilator"
 #define CONFIG_VGA_SIZE_400x300 1
 #define CONFIG_VGA_SHOW_SCREEN 1
@@ -16,7 +15,6 @@
 #define CONFIG_CC_O2 1
 #define CONFIG_DEVICE 1
 #define CONFIG_HAS_KEYBOARD 1
-#define CONFIG_DIFFTEST 1
 #define CONFIG_HAS_SERIAL 1
 #define CONFIG_HAS_DISK 1
 #define CONFIG_FB_ADDR 0xa1000000

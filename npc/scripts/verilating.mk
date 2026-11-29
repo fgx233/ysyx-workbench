@@ -1,9 +1,13 @@
-TOPNAME = top
+TOPNAME = ysyxSoCFull
 VERILATOR_PATH = /home/fgx/work/oss-cad-suite-linux-x64-20261111/oss-cad-suite/share/verilator/include
 VERILATOR_INCS = /home/fgx/work/ysyx-workbench/ysyxSoC/perip/uart16550/rtl /home/fgx/work/ysyx-workbench/ysyxSoC/perip/spi/rtl
 VERILATOR_FLAGS = --cc --build -O3 --x-assign fast --x-initial fast  --trace-fst $(addprefix -I, $(VERILATOR_INCS)) --no-timing --timescale "1ns/1ns"
 ifndef CONFIG_Assert
 VERILATOR_FLAGS += --noassert
+endif
+
+ifdef CONFIG_Autoflush
+VERILATOR_FLAGS += --autoflush
 endif
 
 

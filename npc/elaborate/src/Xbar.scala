@@ -75,7 +75,7 @@ class Xbar extends Module {
   switch (stateR) {
     is (StateR.sNone) {
       when (io.in.AR.arValid) {
-        when (Ram.contains(io.in.AR.arAddr)) {
+        when (inSoc(io.in.AR.arAddr)) {
           stateR := StateR.sAttachSoc
         }.elsewhen (Clint.contains(io.in.AR.arAddr)) {
           stateR := StateR.sAttachClint
@@ -128,7 +128,7 @@ class Xbar extends Module {
   switch (stateW) {
     is (StateW.sNone) {
       when (io.in.AW.awValid) {
-        when (Ram.contains(io.in.AW.awAddr)) {
+        when (inSoc(io.in.AW.awAddr)) {
           stateW := StateW.sAttachSoc
         }.elsewhen (Clint.contains(io.in.AW.awAddr)) {
           stateW := StateW.sAttachClint

@@ -104,6 +104,8 @@ void init_monitor(int argc, char *argv[]) {
 
   // 初始化内存
   init_mem();
+  void init_mrom();
+  init_mrom();
 
   // 初始化cpu状态
   init_isa();

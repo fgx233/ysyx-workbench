@@ -4,7 +4,26 @@
 #include "VysyxSoCFull__Dpi.h"
 
 extern "C" void flash_read(int32_t addr, int32_t *data) { assert(0); }
-extern "C" void mrom_read(int32_t addr, int32_t *data) { assert(0); }
+
+static uint8_t mrom[0x1000] = {0};
+
+void init_mrom() {
+  FILE *fp = fopen("/home/fgx/work/soc_test/char-test/char-test.bin", "rb");
+  Assert(fp, "Can not open char-test");
+  fseek(fp, 0, SEEK_END);
+  long size = ftell(fp);
+
+  fseek(fp, 0, SEEK_SET);
+  int ret = fread(mrom, size, 1, fp);
+  assert(ret == 1);
+
+  fclose(fp);
+}
+
+extern "C" void mrom_read(int32_t addr, int32_t *data) { 
+  paddr_t paddr = addr & 0xFFFFFFFC;
+  *data = *((uint32_t *)(mrom + paddr - 0x20000000));
+ }
 
 extern "C" void vaddr_ifetch(int inst_addr, int *inst);
 

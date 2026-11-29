@@ -4,6 +4,10 @@ menu "Verilator build option"
 config Assert
   bool "Enable rtl assert"
   default n
+
+config Autoflush
+  bool "Enable autoflush"
+  default n
 endmenu
 
 config RVE

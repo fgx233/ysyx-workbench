@@ -8,7 +8,7 @@ class Pc extends Module {
     val in = Flipped(new WbuToPcPort)
   })
 
-  val pcReg = RegInit("h8000_0000".U(32.W))
+  val pcReg = RegInit("h2000_0000".U(32.W))
   
   when (io.in.wEn) {
     pcReg := io.in.wData
