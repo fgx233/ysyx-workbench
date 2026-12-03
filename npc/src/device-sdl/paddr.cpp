@@ -3,9 +3,26 @@
 #include "paddr.hpp"
 #include "utils.hpp"
 
-static uint8_t pmem[CONFIG_MSIZE] = {0};
+static uint8_t mrom[CONFIG_MROM_SIZE] PG_ALIGN = {};
+static uint8_t sram[CONFIG_SRAM_SIZE] PG_ALIGN = {};
+static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 
-uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
+static void out_of_bound(paddr_t addr) {
+  panic("NPC:address = " FMT_PADDR " is out of bound of pmem [" FMT_PADDR ", " FMT_PADDR "] at pc = " FMT_WORD,
+      addr, PMEM_LEFT, PMEM_RIGHT, npc.pc);
+}
+
+uint8_t* guest_to_host(paddr_t paddr) { 
+  if (in_pmem(paddr)) {
+    return pmem + paddr - CONFIG_MBASE; 
+  } else if (in_mrom(paddr)) {
+    return mrom + paddr - CONFIG_MROM_BASE;
+  } else if (in_sram(paddr)) {
+    return sram + paddr - CONFIG_SRAM_BASE;
+  }
+  out_of_bound(paddr);
+  return NULL;
+}
 paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
 
 
@@ -24,18 +41,17 @@ static void pmem_write(paddr_t addr, int len, word_t data) {
   host_write(guest_to_host(addr), len, data);
 }
 
-static void out_of_bound(paddr_t addr) {
-  panic("NPC:address = " FMT_PADDR " is out of bound of pmem [" FMT_PADDR ", " FMT_PADDR "] at pc = " FMT_WORD,
-      addr, PMEM_LEFT, PMEM_RIGHT, npc.pc);
+extern "C" void mrom_read(int32_t addr, int32_t *data) { 
+  *data = pmem_read(addr, 4);
 }
 
+
+
 word_t paddr_read(paddr_t addr, int len) {
-  if (likely(in_pmem(addr))) return pmem_read(addr, len);
-  
+  if (likely(in_defined_range(addr))) return pmem_read(addr, len);
   if (addr - CONFIG_RTC_MMIO < 8) {
     static uint32_t rtc[2] = {0};
     int offset = addr - CONFIG_RTC_MMIO;
-    Assert(1, "no reach");
     Assert(offset == 0 || offset == 4, "时钟读偏移错误：offset=%d", offset);
     if (offset == 4) {
       uint64_t us = get_time();
@@ -54,11 +70,10 @@ word_t paddr_read(paddr_t addr, int len) {
 }
 
 void paddr_write(paddr_t addr, int len, word_t data) {
-  if (likely(in_pmem(addr))) { pmem_write(addr, len, data); return; }
-
+  if (likely(in_defined_range(addr))) { pmem_write(addr, len, data); return; }
   if (addr == CONFIG_SERIAL_MMIO) {
     Assert(len == 1, "串口写长度错误，len=%d", len);
-    // putc(uint8_t(data), stderr);
+    putc(uint8_t(data), stderr);
     return;
   }
 

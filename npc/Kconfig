@@ -1,4 +1,4 @@
-mainmenu "NEMU Configuration Menu"
+mainmenu "NPC Configuration Menu"
 
 menu "Verilator build option"
 config Assert
@@ -10,24 +10,14 @@ config Autoflush
   default n
 endmenu
 
-config RVE
-  bool "Use E extension"
-  default n
-
 choice
-  prompt "NEMU execution engine"
-  default ENGINE_VERILATOR
-
-config ENGINE_VERILATOR
-  bool "Interpreter"
-  help
-    c++ model is verilated from rtl.
+  prompt "device provider"
+  default YSYXSOC
+config SDL
+  bool "sdl"
+config YSYXSOC
+  bool "ysyxsoc"
 endchoice
-
-config ENGINE
-  string
-  default "verilator" if ENGINE_VERILATOR
-  default "none"
 
 menu "Build Options"
 
@@ -134,6 +124,23 @@ config MBASE
 config MSIZE
   hex "Memory size"
   default 0x8000000
+
+config MROM_BASE
+  hex "Mrom base address"
+  default 0x20000000
+
+config MROM_SIZE
+  hex "Mrom size"
+  default 0x1000
+
+config SRAM_BASE
+  hex "Sram base address"
+  default 0xf000000
+
+config SRAM_SIZE
+  hex "Sram base address"
+  default 0x2000
+
 
 config PC_RESET_OFFSET
   hex "Offset of reset vector from the base of memory"

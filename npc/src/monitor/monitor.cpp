@@ -78,7 +78,7 @@ static long load_img() {
   Log("The image is %s, size = %ld", img_file, size);
 
   fseek(fp, 0, SEEK_SET);
-  int ret = fread(guest_to_host(RESET_VECTOR), size, 1, fp);
+  int ret = fread(guest_to_host(CONFIG_MROM_BASE), size, 1, fp);
   assert(ret == 1);
 
   fclose(fp);
@@ -102,14 +102,8 @@ void init_monitor(int argc, char *argv[]) {
   // 初始化函数追踪
   IFDEF(CONFIG_FTRACE, init_ftrace(elf_file));
 
-  // 初始化内存
-  init_mem();
-  void init_mrom();
-  init_mrom();
-
   // 初始化cpu状态
   init_isa();
-
   // 加载镜像
   long img_size = load_img();
 

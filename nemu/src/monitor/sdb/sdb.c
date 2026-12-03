@@ -126,7 +126,7 @@ static int cmd_x(char *args) {
   }
 
   for (int i = 0; i < n; i++) {
-    if (result + 3 - CONFIG_MBASE < CONFIG_MSIZE) {
+    if (in_defined_range(result)) {
       printf(FMT_PADDR ": " FMT_WORD "\n", result, paddr_read(result, 4));
       result += 4;
     } else {

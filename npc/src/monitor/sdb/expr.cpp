@@ -396,7 +396,7 @@ word_t eval(int p, int q, bool *success) {
         return 0;
       }
 
-      if (val2 + 3 - CONFIG_MBASE < CONFIG_MSIZE) {
+      if (in_defined_range(val2 + 3)) {
         return paddr_read(val2, 4);
       } else {
         *success = false;

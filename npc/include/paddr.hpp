@@ -4,7 +4,7 @@
 
 #define PMEM_LEFT  ((paddr_t)CONFIG_MBASE)
 #define PMEM_RIGHT ((paddr_t)CONFIG_MBASE + CONFIG_MSIZE - 1)
-#define RESET_VECTOR (PMEM_LEFT + CONFIG_PC_RESET_OFFSET)
+#define RESET_VECTOR 0x20000000
 
 void init_mem();
 
@@ -31,6 +31,18 @@ static inline void host_write(void *addr, int len, word_t data) {
 
 static inline bool in_pmem(paddr_t addr) {
   return addr - CONFIG_MBASE < CONFIG_MSIZE;
+}
+
+static inline bool in_mrom(paddr_t addr) {
+  return addr - CONFIG_MROM_BASE < CONFIG_MROM_SIZE;
+}
+
+static inline bool in_sram(paddr_t addr) {
+  return addr - CONFIG_MBASE < CONFIG_MSIZE;
+}
+
+static inline bool in_defined_range(paddr_t addr) {
+  return in_pmem(addr) || in_mrom(addr) || in_sram(addr);
 }
 
 // 把物理地址转换为指向pmem大数组的指针

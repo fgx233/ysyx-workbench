@@ -46,7 +46,7 @@ static inline bool difftest_check_reg(const char *name, vaddr_t pc, word_t ref, 
 
 bool isa_difftest_checkregs(riscv32e_NPC_state *ref_r, vaddr_t pc) {
   bool is_right = true;
-  for (int i = 0; i < MUXDEF(CONFIG_RVE, 16, 32); i ++) {
+  for (int i = 0; i < 16; i ++) {
     if (!difftest_check_reg(reg_name(i), pc, ref_r->gpr[i], npc.gpr[i])) {
       is_right = false;
     }

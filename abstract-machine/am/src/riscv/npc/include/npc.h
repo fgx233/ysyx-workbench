@@ -10,7 +10,7 @@
 #define nemu_trap(code) asm volatile("mv a0, %0; ebreak" : :"r"(code))
 
 
-#define RTC_ADDR 0xa0000048
+#define RTC_ADDR 0x200BFF8
 #define SERIAL_PORT 0x10000000
 
 

@@ -240,7 +240,7 @@ static void exec_once(Decode *s, vaddr_t pc) {
   s->pc = pc;
   s->snpc = pc + 4;
 
-  IFDEF(CONFIG_ITRACE, s->isa.inst = paddr_read(pc & ~(0b11), 4));
+  s->isa.inst = paddr_read(pc & ~(0b11), 4);
 
   tick_until_commit();
   npc_sync();

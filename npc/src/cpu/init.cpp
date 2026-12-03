@@ -19,8 +19,7 @@ static void restart() {
 
 void init_isa() {
   // 加载内置程序
-  memcpy(guest_to_host(RESET_VECTOR), img, sizeof(img));
-
+  memcpy(guest_to_host(CONFIG_MROM_BASE), img, sizeof(img));
   // 复位cpu
   restart();
 
