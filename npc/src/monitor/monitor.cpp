@@ -12,7 +12,7 @@ static char *log_file = NULL;
 // elf文件字符串指针
 static char *elf_file = NULL;
 // 差分测试共享库字符串指针
-static char nemu_so_path[128] = "/home/fgx/work/ysyx-workbench/npc/tools/riscv32-nemu-interpreter-so";
+static char nemu_so_path[128] = DIFFTEST_REF;
 // 程序二进制文件字符串指针
 static char *img_file = NULL;
 // 波形文件字符串指针

@@ -14,7 +14,7 @@
 ***************************************************************************************/
 
 #include <dlfcn.h>
-#include </home/fgx/work/ysyx-workbench/nemu/tools/capstone/repo/include/capstone/capstone.h>
+#include CAPSTONE_INC
 #include <common.hpp>
 #include <utils.hpp>
 
@@ -26,7 +26,7 @@ static csh handle;
 
 void init_disasm() {
   void *dl_handle;
-  dl_handle = dlopen("/home/fgx/work/ysyx-workbench/npc/tools/libcapstone.so.5", RTLD_LAZY);
+  dl_handle = dlopen(CAPSTONE, RTLD_LAZY);
   assert(dl_handle);
 
   cs_err (*cs_open_dl)(cs_arch arch, cs_mode mode, csh *handle) = NULL;

@@ -94,7 +94,10 @@ SRCS = $(shell find src -name "*.cpp")
 CFLAGS_BUILD += $(call remove_quote,$(CONFIG_CC_OPT))
 CFLAGS_BUILD += $(if $(CONFIG_CC_LTO),-flto,)
 CFLAGS_BUILD += $(if $(CONFIG_CC_DEBUG),-Og -ggdb3,)
-CFLAGS_TRACE += -DITRACE_COND=$(if $(CONFIG_ITRACE_COND),$(call remove_quote,$(CONFIG_ITRACE_COND)),true)
+CFLAGS_TRACE += -DITRACE_COND=$(if $(CONFIG_ITRACE_COND),$(call remove_quote,$(CONFIG_ITRACE_COND)),true) \
+								-DDIFFTEST_REF=\"$(NPC_HOME)/tools/riscv32-nemu-interpreter-so\" \
+								-DCAPSTONE=\"$(NPC_HOME)/tools/libcapstone.so.5\" \
+								-DCAPSTONE_INC=\"$(NEMU_HOME)/tools/capstone/repo/include/capstone/capstone.h\"
 CFLAGS  += $(CFLAGS_BUILD) $(CFLAGS_TRACE) -D__GUEST_ISA__=$(GUEST_ISA)
 LDFLAGS += $(CFLAGS_BUILD)
 
@@ -121,4 +124,4 @@ sta:
 	sta
 
 test:
-	$(info $(wildcard $(MODEL_DIR)/*.a))
+	$(info $(CFLAGS_TRACE))

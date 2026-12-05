@@ -1,6 +1,9 @@
 TOPNAME = ysyxSoCFull
-VERILATOR_PATH = /home/fgx/work/oss-cad-suite-linux-x64-20261111/oss-cad-suite/share/verilator/include
-VERILATOR_INCS = /home/fgx/work/ysyx-workbench/ysyxSoC/perip/uart16550/rtl /home/fgx/work/ysyx-workbench/ysyxSoC/perip/spi/rtl
+
+VERILATOR_DIR = /home/fgx/App/oss-cad-suite-linux-x64-20260612
+
+VERILATOR_PATH = $(VERILATOR_DIR)/oss-cad-suite/share/verilator/include
+VERILATOR_INCS = $(YSYXSOC_HOME)/perip/uart16550/rtl $(YSYXSOC_HOME)/perip/spi/rtl
 VERILATOR_FLAGS = --cc --build -O3 --x-assign fast --x-initial fast  --trace-fst $(addprefix -I, $(VERILATOR_INCS)) --no-timing --timescale "1ns/1ns"
 ifndef CONFIG_Assert
 VERILATOR_FLAGS += --noassert
@@ -14,7 +17,7 @@ endif
 
 RTLS = $(shell find elaborate/src -name "*.scala")
 VSRC_DIR = vsrc
-VSRCS = $(shell find $(VSRC_DIR) -name "*.sv") $(shell find /home/fgx/work/ysyx-workbench/ysyxSoC/perip -name "*.v") /home/fgx/work/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v
+VSRCS = $(shell find $(VSRC_DIR) -name "*.sv") $(shell find $(YSYXSOC_HOME)/perip -name "*.v") $(YSYXSOC_HOME)/build/ysyxSoCFull.v
 FILELIST = $(VSRC_DIR)/filelist.f
 
 $(FILELIST): $(RTLS)
