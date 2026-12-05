@@ -11,8 +11,17 @@
 
 
 #define RTC_ADDR 0xa0000048
-#define SERIAL_PORT 0x10000000
 
+#define SERIAL_PORT 0x10000000
+#define LSB_ADDR (SERIAL_PORT + 0)
+#define MSB_ADDR (SERIAL_PORT + 1)
+#define IER_ADDR (SERIAL_PORT + 1)
+#define IIR_ADDR (SERIAL_PORT + 2)
+#define FCR_ADDR (SERIAL_PORT + 2)
+#define LCR_ADDR (SERIAL_PORT + 3)
+#define MCR_ADDR (SERIAL_PORT + 4)
+#define LSR_ADDR (SERIAL_PORT + 5)
+#define MSR_ADDR (SERIAL_PORT + 6)
 
 extern char _pmem_start;
 #define PMEM_SIZE (128 * 1024 * 1024)

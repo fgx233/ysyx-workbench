@@ -31,10 +31,10 @@ case class Mmio(base: BigInt, size: BigInt) {
 }
 
 object MmioMap {
-  val Uart = Mmio(BigInt("10000000", 16), 1)
-  val Clint = Mmio(BigInt("200BFF8", 16), 8)
+  val Uart = Mmio(BigInt("10000000", 16), BigInt("1000", 16))
+  val Clint = Mmio(BigInt("200BFF8", 16), BigInt("8", 16))
   val Mrom = Mmio(BigInt("20000000", 16), BigInt("1000", 16))
-  val Sram = Mmio(BigInt("f000000", 16), BigInt("8000", 16))
+  val Sram = Mmio(BigInt("f000000", 16), BigInt("2000", 16))
 
   val deviceInSoc = Seq(Uart, Mrom, Sram)
   def inSoc(addr: UInt): Bool =

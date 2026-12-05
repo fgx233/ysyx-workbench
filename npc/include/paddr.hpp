@@ -41,6 +41,14 @@ static inline bool in_sram(paddr_t addr) {
   return addr - CONFIG_MBASE < CONFIG_MSIZE;
 }
 
+static inline bool in_uart(paddr_t addr) {
+  return addr - CONFIG_SERIAL_MMIO < CONFIG_UART_RANGE;
+}
+
+static inline bool in_device(paddr_t addr) {
+  return in_uart(addr);
+}
+
 static inline bool in_defined_range(paddr_t addr) {
   return in_pmem(addr) || in_mrom(addr) || in_sram(addr);
 }

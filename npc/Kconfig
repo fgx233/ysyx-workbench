@@ -193,6 +193,10 @@ config SERIAL_MMIO
   hex "MMIO address of the serial controller"
   default 0xa00003f8
 
+config UART_RANGE
+  hex "UART addr range"
+  default "0x1000"
+
 config SERIAL_INPUT_FIFO
   bool "Enable input FIFO with /tmp/nemu.serial"
   default n

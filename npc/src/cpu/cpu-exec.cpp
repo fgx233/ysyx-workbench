@@ -145,7 +145,7 @@ static void jump_diff(uint32_t inst) {
     int rs1 = BITS(inst, 19, 15);
     word_t src1 = npc_pre.gpr[rs1];
     word_t addr = src1 + immI;
-    if (addr - CONFIG_RTC_MMIO < 8) {
+    if (in_device(addr)) {
       difftest_skip_ref();
     }
     return;
@@ -156,7 +156,7 @@ static void jump_diff(uint32_t inst) {
     int rs1 = BITS(inst, 19, 15);
     word_t src1 = npc_pre.gpr[rs1];
     word_t addr = src1 + immS;
-    if (addr == CONFIG_SERIAL_MMIO) {
+    if (in_device(addr)) {
       difftest_skip_ref();
     }
     return;

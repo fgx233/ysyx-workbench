@@ -68,11 +68,11 @@ class Lsu extends Module {
   io.out.valid := state === sLsuValid
 
   // AR
-  io.ram.AR.arAddr := memAddr(31,2) ## "b00".U(2.W)
+  io.ram.AR.arAddr := memAddr(31,0)
   io.ram.AR.arValid := state === sReadAddrValid
   io.ram.AR.arId := 0.U(4.W)
   io.ram.AR.arLen := 0.U(8.W)
-  io.ram.AR.arSize := 2.U(3.W)
+  io.ram.AR.arSize := 0.U(1.W) ## memLen
   io.ram.AR.arBurst := INCR
   // R
   when (io.ram.R.rValid && io.ram.R.rReady) {
@@ -81,11 +81,11 @@ class Lsu extends Module {
   }
   io.ram.R.rReady := state === sReadDataReady
   // AW
-  io.ram.AW.awAddr := memAddr(31,2) ## "b00".U(2.W)
+  io.ram.AW.awAddr := memAddr(31,0)
   io.ram.AW.awValid := state === sWriteAddrAndDataValid || state === sWaitAddrReady
   io.ram.AW.awId := 0.U(4.W)
   io.ram.AW.awLen := 0.U(8.W)
-  io.ram.AW.awSize := 2.U(3.W)
+  io.ram.AW.awSize := 0.U(1.W) ## memLen
   io.ram.AW.awBurst := INCR
   // W
   when (memLen === four) {
