@@ -7,6 +7,7 @@ LDSCRIPTS += $(AM_HOME)/scripts/ysyxsocLinker.ld
 LDFLAGS   += --defsym=_mrom_start=0x20000000 --defsym=_entry_offset=0x0 --defsym=_stack_pointer=0xf002000 --defsym=_heap_start=0xf000000 \
 						 --defsym=_sram_start=0xf000000
 LDFLAGS   += --gc-sections -e _start
+LDFLAGS 	+= -Map=$(IMAGE).map
 NPCFLAGS += -l $(shell dirname $(IMAGE).elf)/nemu-log.txt --wave=$(shell dirname $(IMAGE).elf)/wave.fst
 
 MAINARGS_MAX_LEN = 64
