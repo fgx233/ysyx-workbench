@@ -45,12 +45,16 @@ static inline bool in_uart(paddr_t addr) {
   return addr - CONFIG_SERIAL_MMIO < CONFIG_UART_RANGE;
 }
 
+static inline bool in_flash(paddr_t addr) {
+  return addr - CONFIG_FLASH_BASE < CONFIG_FLASH_SIZE;
+}
+
 static inline bool in_device(paddr_t addr) {
   return in_uart(addr);
 }
 
 static inline bool in_defined_range(paddr_t addr) {
-  return in_pmem(addr) || in_mrom(addr) || in_sram(addr);
+  return in_pmem(addr) || in_mrom(addr) || in_sram(addr) || in_flash(addr);
 }
 
 // 把物理地址转换为指向pmem大数组的指针

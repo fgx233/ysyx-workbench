@@ -16,6 +16,7 @@
 !tools/*
 !Kconfig
 build/
+include/config
 
 # mill
 !mill

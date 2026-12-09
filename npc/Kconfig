@@ -138,8 +138,17 @@ config SRAM_BASE
   default 0xf000000
 
 config SRAM_SIZE
-  hex "Sram base address"
+  hex "Sram size"
   default 0x2000
+
+config FLASH_BASE
+  hex "Flash base address"
+  default 0x30000000
+
+config FLASH_SIZE
+  hex "Flash size"
+  default 0x10000000
+
 
 
 config PC_RESET_OFFSET

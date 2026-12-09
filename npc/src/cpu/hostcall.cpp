@@ -3,12 +3,6 @@
 #include "cpu.hpp"
 #include "VysyxSoCFull__Dpi.h"
 
-extern "C" void flash_read(int32_t addr, int32_t *data) { assert(0); }
-
-
-
-
-
 extern "C" void vaddr_ifetch(int inst_addr, int *inst);
 
 extern "C" void inst_commit() {

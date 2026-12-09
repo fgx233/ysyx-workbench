@@ -85,6 +85,13 @@ static long load_img() {
   return size;
 }
 
+// 测试flash
+static void init_flash() {
+  for (uint32_t i = CONFIG_FLASH_BASE; i < CONFIG_FLASH_BASE + CONFIG_FLASH_SIZE; i ++) {
+    paddr_write((paddr_t)i, 1, i & 0xff);
+  }
+}
+
 // 初始化npc监视器
 void init_monitor(int argc, char *argv[]) {
   //解析命令行参数
@@ -106,6 +113,8 @@ void init_monitor(int argc, char *argv[]) {
   init_isa();
   // 加载镜像
   long img_size = load_img();
+
+  init_flash();
 
   // 加载difftest
   init_difftest(nemu_so_path, img_size, difftest_port);

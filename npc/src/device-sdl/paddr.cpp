@@ -6,6 +6,7 @@
 static uint8_t mrom[CONFIG_MROM_SIZE] PG_ALIGN = {};
 static uint8_t sram[CONFIG_SRAM_SIZE] PG_ALIGN = {};
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
+static uint8_t flash[CONFIG_FLASH_SIZE] PG_ALIGN = {};
 
 static void out_of_bound(paddr_t addr) {
   panic("NPC:address = " FMT_PADDR " is out of bound of pmem [" FMT_PADDR ", " FMT_PADDR "] at pc = " FMT_WORD,
@@ -19,6 +20,8 @@ uint8_t* guest_to_host(paddr_t paddr) {
     return mrom + paddr - CONFIG_MROM_BASE;
   } else if (in_sram(paddr)) {
     return sram + paddr - CONFIG_SRAM_BASE;
+  } else if (in_flash(paddr)) {
+    return flash + paddr - CONFIG_FLASH_BASE;
   }
   out_of_bound(paddr);
   return NULL;
@@ -43,6 +46,10 @@ static void pmem_write(paddr_t addr, int len, word_t data) {
 
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
   *data = pmem_read(addr & ~(0b11), 4);
+}
+
+extern "C" void flash_read(int32_t addr, int32_t *data) { 
+  *data = pmem_read(CONFIG_FLASH_BASE + (addr & ~(0b11)), 4);
 }
 
 

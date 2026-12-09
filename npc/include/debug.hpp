@@ -31,6 +31,8 @@ void assert_fail_msg();
       (fflush(stdout), fprintf(stderr, ANSI_FMT(format, ANSI_FG_RED) "\n", ##  __VA_ARGS__)); \
       extern FILE* log_fp; fflush(log_fp); \
       assert_fail_msg(); \
+      void close_context(); \
+      close_context(); \
       assert(cond); \
     } \
   } while (0)

@@ -39,8 +39,12 @@ static inline bool in_sram(paddr_t addr) {
   return addr - CONFIG_SRAM_BASE < CONFIG_SRAM_SIZE;
 }
 
+static inline bool in_flash(paddr_t addr) {
+  return addr - CONFIG_FLASH_BASE < CONFIG_FLASH_SIZE;
+}
+
 static inline bool in_defined_range(paddr_t addr) {
-  return in_pmem(addr) || in_mrom(addr) || in_sram(addr);
+  return in_pmem(addr) || in_mrom(addr) || in_sram(addr) || in_flash(addr);
 }
 
 word_t paddr_read(paddr_t addr, int len);

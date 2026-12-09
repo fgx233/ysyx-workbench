@@ -40,7 +40,7 @@ include $(NPC_HOME)/scripts/verilating.mk
 ARCHIVES += $(RTL_MODLE_ARCHIVES)
 LIBS += -lreadline -llz4 -lz
 
-$(BINARY):: $(ONE_OF_LIBS) $(OBJS) $(ARCHIVES) 
+$(BINARY):: $(ONE_OF_LIBS) $(OBJS)
 	@echo + LD $@
 	@$(LD) -o $@ $(OBJS) $(LDFLAGS) $(ARCHIVES) $(LIBS)
 

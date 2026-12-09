@@ -35,8 +35,9 @@ object MmioMap {
   val Clint = Mmio(BigInt("200BFF8", 16), BigInt("8", 16))
   val Mrom = Mmio(BigInt("20000000", 16), BigInt("1000", 16))
   val Sram = Mmio(BigInt("f000000", 16), BigInt("2000", 16))
+  val Flash = Mmio(BigInt("30000000", 16), BigInt("fffffff", 16))
 
-  val deviceInSoc = Seq(Uart, Mrom, Sram)
+  val deviceInSoc = Seq(Uart, Mrom, Sram, Flash)
   def inSoc(addr: UInt): Bool =
     deviceInSoc.map(_.contains(addr)).reduce(_ || _)
 }
